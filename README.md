@@ -17,7 +17,6 @@
 You need Python 3.11 or newer (we tested on 3.13).
 
 ```bash
-cd medistock-africa
 pip install -r requirements.txt
 
 python medistock.py          # decisions for 2020 Q4, plus the backtest and model comparison
