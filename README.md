@@ -6,7 +6,7 @@
 
 **Team Trial and Error:** Alex Lee, Stephane Nassif, Michael Faraday
 
-**Live demo:** _[live demo link]_, **Demo video:** [`media/MediStock_Africa_demo.mp4`](media/MediStock_Africa_demo.mp4), **How we worked with the data:** [`METHODS.md`](METHODS.md)
+**Live demo:** https://kaleex1227.github.io/10Alytics/, **Demo video:** [`media/MediStock_Africa_demo.mp4`](media/MediStock_Africa_demo.mp4), **How we worked with the data:** [`METHODS.md`](METHODS.md)
 
 ![MediStock Africa app, decisions as of 2020 Q4](media/app_screenshot.jpg)
 
