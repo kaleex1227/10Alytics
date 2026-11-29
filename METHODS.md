@@ -187,6 +187,8 @@ It covers every forecast from 2020 Q2 to 2024 Q4: 19 quarters x 28 regions x 3 m
 
 Be fair about what this shows. We tuned the expiry dates with the published figure in view, so the match is a sanity check that the problem isn't exaggerated. It isn't independent proof.
 
+**Environmental estimate** (`make_environment_chart.py`): we turn packs into kilograms of active ingredient using only the label: packs x 100 tablets x strength in mg. In 2020 Q4, 3,926 kg would expire unused and the expiry rescues keep 2,170 kg in use (671 kg amoxicillin, 1,498 kg metformin, 1 kg amlodipine). Across the 24 quarters the average is about 2.1 tonnes a quarter, 0.6 of it antibiotic. Whole tablets and packaging weigh more, but we have no verified weights, so this is a floor. We give no CO2 figure because we found no verified disposal emission factor for these countries.
+
 ---
 
 ## 8. Limits, honestly

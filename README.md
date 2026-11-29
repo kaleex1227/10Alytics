@@ -153,7 +153,22 @@ In 2020 Q4, mid-surge, across the 28 African regions:
 
 Across all 24 quarters, simulated waste averages 4.1% of stock value and expiry rescues recover about half of it (50%). Dollar values use the cited UNICEF prices; the stock behind them is simulated. For the Health track's question, this is patient capacity: medicine already paid for reaches patients instead of the bin, so the same budget treats more people. These are **simulated estimates**, not measured outcomes. A pilot would measure expired value as % of stock, stockout days, approval rate, time to delivery and cost per transfer from real stock records.
 
-Every unit moved instead of expiring stays out of pharmaceutical waste disposal (SDG 12.4/12.5). We report value and packs, not kg or CO₂, because we have no verified per-unit weights or emission factors.
+### Environmental impact (estimate)
+
+Expired medicine has to be destroyed. WHO guidance on pharmaceutical waste recommends high-temperature incineration with flue gas treatment, which many districts don't have. When expired stock is dumped or burned at low temperature, antibiotics in particular can add to drug resistance. UNEP's 2026 guidance on unused medicines puts prevention at source first, which is exactly what an expiry rescue does.
+
+We count what stays out of that waste stream as **active ingredient**, because it comes straight from the label with no outside factor: packs x 100 tablets x strength.
+
+| 2020 Q4 | Would expire unused | Kept in use by expiry rescues |
+|---|---|---|
+| Amoxicillin 250mg (antibiotic) | 1,472 kg | 671 kg |
+| Metformin 500mg | 2,452 kg | 1,498 kg |
+| Amlodipine 5mg | 2 kg | 1 kg |
+| **Total** | **3,926 kg** | **2,170 kg (55%)** |
+
+Across all 24 quarters, rescues keep about 2.1 tonnes of active ingredient a quarter out of disposal on average, about 0.6 tonnes of it antibiotic (`charts/10_environment_estimate.png`, `python make_environment_chart.py`).
+
+This is a floor, not a full count. Whole tablets weigh more than their active ingredient, and blisters and boxes add more again, but we have no verified weights for these exact products, so we leave them out. We give no CO2 figure: we found no verified emission factor for medicine disposal in these countries. Like the dollar figures, it comes from simulated stock (SDG 12.4 and 12.5).
 
 ### Simulated waste vs published benchmarks
 
@@ -193,6 +208,7 @@ python build_app.py                        # writes index.html from app/template
 python build_notebook.py                   # re-runs the analysis, notebook and charts (no Jupyter needed)
 python check_data.py                       # prints every data check and cleaning count
 python make_regression_chart.py            # redraws charts/09_regression_example.png
+python make_environment_chart.py           # redraws charts/10_environment_estimate.png
 
 python -m pytest -q                        # engine tests; browser tests run if Playwright is installed
 # browser tests: playwright install chromium (or set CHROME_PATH to a local Chrome)
@@ -240,6 +256,8 @@ The demo has no login and stores nothing. The role switch ("District pharmacist"
 ## Sources
 
 - Case dataset and brief: 10Alytics Global Hackathon 2026 (synthetic data; see `data/DATA_DICTIONARY.md`)
+- [WHO, Safe management of pharmaceutical waste from health care facilities: global best practices (2025)](https://www.who.int/publications/i/item/9789240106710)
+- [UNEP, Safe disposal of unused medicines: a One Health approach for national systems (2026)](https://www.unep.org/topics/chemicals-and-pollution-action/pollution-and-health/antimicrobial-resistance-global-threat-3)
 - [Pharmaceuticals wastage and waste management in public health facilities of Dessie, Ethiopia, PLOS ONE (2021)](https://doi.org/10.1371/journal.pone.0259160)
 - [UNICEF Supply Catalogue: amoxicillin 250mg dispersible tablets, 10x10](https://supply.unicef.org/s1505043.html), [metformin 500mg, 10x10](https://supply.unicef.org/s1514151.html), [amlodipine 5mg, 10x10](https://supply.unicef.org/s1543751.html) (read 28 Nov 2026)
 - [Pharmaceutical waste in Jimma Zone public hospitals, Ethiopia (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10906092/)
