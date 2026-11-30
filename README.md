@@ -4,7 +4,7 @@
 
 10Alytics Global Hackathon 2026, Track 1: Health, SDG 12 (Responsible Consumption and Production)
 
-**Team Trial and Error:** Alex Lee, Stephane Nassif, Michael Faraday
+**Team Trial and Error:** Alex Lee, Stephane Nassif, Azuokuwa Michael Nwokeocha
 
 **Live demo:** https://kaleex1227.github.io/10Alytics/, **Demo video:** [`media/MediStock_Africa_demo.mp4`](media/MediStock_Africa_demo.mp4), **How we worked with the data:** [`METHODS.md`](METHODS.md)
 
@@ -58,6 +58,7 @@ Public medical stores in the same country often have the opposite problem at the
 
 - In public health facilities in Dessie, Ethiopia, wastage was 3.68% of medicine value, and 92% of it came from expiry ([PLOS ONE, 2021](https://doi.org/10.1371/journal.pone.0259160)).
 - In eight KwaZulu-Natal facilities, 85.6% of medicines studied had stockouts while 50.6% were overstocked ([BMC Health Services Research, 2023](https://doi.org/10.1186/s12913-023-10096-4)).
+- It's uneven within countries too. Nigeria's 2023 National Health Facility Survey found essential medicines available and unexpired in 53.6% of primary health facilities in Delta State, but only 13.7% in Kebbi State ([National Bureau of Statistics, Nigeria](https://microdata.nigerianstat.gov.ng/index.php/catalog/149)).
 - Moving stock between facilities is already allowed. Uganda has had a redistribution strategy since 2012, yet only about a third of facilities in one district followed it ([Kyalisiima et al., 2023](https://doi.org/10.1186/s40545-023-00545-0)). The hard part is knowing what to move, from where, to where, and when.
 
 ## What we built
@@ -94,6 +95,8 @@ We haven't shown that our approach beats these. A pilot would have to.
 | Price per pack of 100, shelf life | **Real, cited.** UNICEF Supply Catalogue indicative prices (amoxicillin 250mg $4.67, metformin 500mg $1.66, amlodipine 5mg $1.91) and shelf life (36 months each). Read from `data/external/external_reference.csv`. |
 | Published waste and availability benchmarks | **Real, cited.** Four Ethiopian field studies (3.68% to 6.3% of medicine value wasted), plus South African, Rwandan, Nigerian and multi-country context figures. Same file; see `data/external/README.md`. |
 | Stock levels, batches, expiry dates, usage per patient | **Simulated for the demo.** Settings tuned so average waste (4.1% of stock value) sits inside the published Ethiopian range of 3.68% to 6.3%. Because we tuned it, that match is a sanity check, not evidence. |
+
+Region codes like NGA-R02 are the case dataset's regions, not real places. A pilot would use each country's real administrative units: states in Nigeria, counties in Kenya, provinces in South Africa, regions in Ethiopia, and districts in Malawi, Rwanda and Uganda. It would track stock per facility and per batch, not one balance per area. A good first pilot pairs areas far apart on availability, such as Kebbi and Delta in Nigeria.
 
 The case dataset has **no stock, consumption, expiry or procurement fields**. The app shows a "Demo data" banner on every screen, and every notebook chart carries a synthetic-data footer.
 
@@ -265,6 +268,7 @@ The demo has no login and stores nothing. The role switch ("District pharmacist"
 - [Factors contributing to medicine expiry in Rwanda, Rwanda Journal of Medicine and Health Sciences (2021)](https://core.ac.uk/download/478466066.pdf)
 - [Service readiness of health facilities in 10 countries including Kenya, Malawi, Rwanda and Uganda, Bulletin of the WHO (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5677617/)
 - [NBS health facility survey, Nigeria, as reported by TheCable](https://www.thecable.ng/nbs-only-34-essential-drugs-available-in-nigerias-primary-health-facilities)
+- [National Health Facility Survey 2023, National Bureau of Statistics, Nigeria](https://microdata.nigerianstat.gov.ng/index.php/catalog/149)
 - [Predictors of medicine redistribution at public healthcare facilities in King Cetshwayo District, KwaZulu-Natal, BMC Health Services Research (2023)](https://doi.org/10.1186/s12913-023-10096-4)
 - [Compliance of public health facilities with medicine redistribution guidelines in Mbale district, Uganda (2023)](https://doi.org/10.1186/s40545-023-00545-0)
 - [Expired medicines in the public pharmaceutical supply chains of Western Ethiopia, BMC Health Services Research (2023)](https://doi.org/10.1186/s12913-023-09776-y)

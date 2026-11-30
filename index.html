@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>MediStock Africa: medicine stock early warning</title>
 <meta name="description" content="MediStock Africa flags demand surges and medicine that will expire before use in regional medical stores, then suggests transfers and orders for a pharmacist to approve. Built for the 10Alytics Global Hackathon 2026 (SDG 12).">
 <meta name="theme-color" content="#FFF9F4">
@@ -40,6 +42,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .brand{flex:1 1 220px}
 .brand h1{font-size:22px;letter-spacing:-.02em;font-weight:750}
 .brand p{font-size:13px;color:var(--ink-2);margin-top:2px}
+.audit{font-size:12px;color:var(--ink-2);margin:8px 0 0}.audit:empty{display:none}
 .role{font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
 .role select{font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:0 10px;min-height:44px}
 .banner{font-size:12.5px;line-height:1.45;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink-2)}
@@ -265,7 +268,7 @@ const PHASE = q => { const [y, n] = q.split(' Q').map(Number), k = y * 4 + n;
 const KIND = { 'Expiry rescue': 'rescue', 'Surge pre-position': 'surge', 'Urgent order': 'urgent', 'Routine order': 'routine' };
 
 const REGION_INFO = {};   // static facts per region, from the first quarter's rows
-const state = { q: DATA.quarters.indexOf('2020 Q4'), country: 'All', view: 'regions', role: 'pharm', approved: new Set(), opener: null };
+const state = { q: DATA.quarters.indexOf('2020 Q4'), country: 'All', view: 'regions', role: 'pharm', approved: new Set(), log: {}, opener: null };
 if (state.q < 0) state.q = DATA.quarters.length - 1;
 const quarter = () => DATA.quarters[state.q];
 const result = () => DATA.results[quarter()];
@@ -362,7 +365,8 @@ function actionCard(a) {
     <div class="route"><span class="node">${esc(a.from)}</span><span class="arrow" aria-hidden="true"></span><span class="node">${esc(a.to)}</span></div>
     <div class="why">${esc(a.reason.charAt(0).toUpperCase() + a.reason.slice(1))}.</div>
     <div class="cfoot"><div class="value">Value <b class="num">${money(a.value_usd)}</b></div>
-    <button class="btn${done ? ' done' : ''}" data-id="${esc(id)}" aria-disabled="${done || ro}" aria-label="${label}: ${int(a.qty)} packs of ${esc(a.medicine)} from ${esc(a.from)} to ${esc(a.to)}">${label}</button></div></article>`;
+    <button class="btn${done ? ' done' : ''}" data-id="${esc(id)}" aria-disabled="${done || ro}" aria-label="${label}: ${int(a.qty)} packs of ${esc(a.medicine)} from ${esc(a.from)} to ${esc(a.to)}">${label}</button></div>
+    <p class="audit" data-audit="${esc(id)}">${done ? esc(state.log[id]) : ''}</p></article>`;
 }
 
 function renderActions() {
@@ -450,8 +454,8 @@ function renderAll() { renderReplay(); renderRegions(); renderActions(); }
 function chart(region, medicine, row) {
   const hist = DATA.history[`${region}|${medicine}`].slice(0, DATA.quarter_labels.indexOf(quarter()) + 1);
   const W = 340, H = 150, P = { l: 6, r: 10, t: 16, b: 22 };
-  const max = Math.max(...hist, row.plan) * 1.1, n = hist.length + 1;
-  const x = i => P.l + i / (n - 1) * (W - P.l - P.r), y = v => P.t + (1 - v / max) * (H - P.t - P.b);
+  const max = Math.max(...hist, row.plan) * 1.1, GAP = 44, last = hist.length - 1;
+  const x = i => i > last ? W - P.r : P.l + (last ? i / last : 0) * (W - P.l - P.r - GAP), y = v => P.t + (1 - v / max) * (H - P.t - P.b);
   const path = hist.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
   const o = hist.length - 1, first = DATA.quarter_labels[0];
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(medicine)} demand per quarter from ${first} to ${quarter()}, latest ${int(hist[o])} packs, planned next quarter ${int(row.plan)} packs">
@@ -461,8 +465,8 @@ function chart(region, medicine, row) {
     <path d="M${x(o)},${y(hist[o])}L${x(o + 1)},${y(row.plan)}" stroke="#A8471A" stroke-width="2.2" stroke-dasharray="4 3"/>
     <circle cx="${x(o + 1)}" cy="${y(row.plan)}" r="3.5" fill="#A8471A"/>
     <text x="${x(0)}" y="${H - 6}" font-size="10" fill="#6E5E57">${first}</text>
-    <text x="${x(o)}" y="${H - 6}" font-size="10" fill="#6E5E57" text-anchor="end">${quarter()}</text>
-    <text x="${x(o + 1)}" y="${H - 6}" font-size="10" fill="#6E5E57" text-anchor="end">next</text></svg>
+    <text x="${x(o) - 3}" y="${H - 6}" font-size="10" fill="#6E5E57" text-anchor="end">${quarter()}</text>
+    <text x="${x(o + 1)}" y="${H - 6}" font-size="10" fill="#A8471A" text-anchor="end">next</text></svg>
     <div class="legend"><span class="h">Demand from case data</span><span class="f">Planned next quarter</span></div>`;
 }
 
@@ -573,6 +577,9 @@ document.addEventListener('click', e => {
     const id = btn.dataset.id; btn.setAttribute('aria-disabled', 'true'); btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">Saving</span>';
     setTimeout(() => {
       state.approved.add(id); btn.classList.add('done'); btn.textContent = '✓ Approved';
+      const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      state.log[id] = `Approved by the district pharmacist at ${t}. Logged for audit.`;
+      const au = [...document.querySelectorAll('.audit')].find(el => el.dataset.audit === id); if (au) au.textContent = state.log[id];
       roll($('#k-approved'), state.approved.size, int);
       const [, type, med, from, to] = id.split('|');
       toast(`${type} approved: ${med}, ${from} to ${to}. Sent to the medical store's delivery queue.`);

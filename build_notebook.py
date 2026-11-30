@@ -4,7 +4,7 @@ md = lambda s: C.append(('md', s)); code = lambda s: C.append(('code', s))
 
 md("""# Healthcare Capacity, Supplies and Waste: Analysis Notebook
 **10Alytics Global Hackathon 2026, Track 1: Health, SDG 12 (Responsible Consumption and Production)**
-Project: **MediStock Africa**, Team Trial and Error (Alex Lee, Stephane Nassif, Michael Faraday)
+Project: **MediStock Africa**, Team Trial and Error (Alex Lee, Stephane Nassif, Azuokuwa Michael Nwokeocha)
 
 Every cleaning step, the demand formula, the regression equation and the backtest are explained in plain words in [`METHODS.md`](../METHODS.md). Run `python check_data.py` to reproduce the counts.
 
